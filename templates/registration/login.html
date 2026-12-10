@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login | StudentHub{% endblock %}
+{% block content %}
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="login-logo">S</div>
+        <p class="eyebrow">STUDENTHUB PORTAL</p>
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to manage student records and attendance.</p>
+        {% if form.errors %}<div class="error-box">Username or password is incorrect. Please try again.</div>{% endif %}
+        <form method="post" class="form-stack">{% csrf_token %}
+            <label>Username</label>{{ form.username }}
+            <label>Password</label>{{ form.password }}
+            <button class="btn btn-primary full" type="submit">Sign in</button>
+        </form>
+        <p class="login-note">Use the administrator account created during setup.</p>
+    </div>
+</div>
+{% endblock %}
